@@ -1,0 +1,286 @@
+/******************************************************************************************************************
+ * Program......: MathTutorV5
+ * Programmer(s): Eliu Paopao
+ * Section(s)...: Section 2
+ * Date.........: 11/13/2026
+ * GitHub Repo..: https://github.com/ejpao/MathTutorV5
+ * Description..:
+    This program asks the user what their name is and welcomes them!
+    It will also tell them some math fun facts and present them with some cool ASCII art.
+    They will be asked a randomized math question which will be checked with an if statement in a later mathTutor.
+ *****************************************************************************************************************/
+
+// Include Libraries
+//Provides consol input/output through cin and cout
+#include <iostream>
+
+//Provides string class and getline() function
+#include <string>
+
+//Provides rand() and srand() functions
+#include <cstdlib>
+
+//Provides time() to seed the random number generator
+#include <ctime>
+
+//Provides numeric_limits for clearing invalid inputs from cin's
+#include <limits>
+
+//Provides ability to use tolower() to change capitals to lowercases
+#include <cctype>
+
+// Set Default Namespace
+using namespace std;
+
+enum MathType {
+    MT_ADD = 1,
+    MT_SUBTRACT,
+    MT_MULTIPLY,
+    MT_DIVIDE,};
+
+int main() {
+    //Initialize math operator Enum
+    MathType mathType = MT_ADD;
+
+    // Initialize Strings
+    string username = "";
+    string continueChoice = "";
+
+    //Initialize Chars
+    char mathOperator = '+';
+
+    //Initialize all counters, operands, and difficulty settings    int correctAnswers = 0;
+    int totalIncorrect = 0;
+    int leftNum = 0;
+    int rightNum = 0;
+    int userAnswer = 0;
+    int correctAnswer = 0;
+    int temp = 0;
+    int numberRange = 10;
+    int correctStreak = 0;
+    int correctAnswers = 0;
+    int incorrectStreak = 0;
+    int mathLevel = 1;
+
+    //Constant Variables
+    const int MAX_ATTEMPT_COUNT = 3;
+    const int RANGE_CHANGE = 10;
+
+    //Seed the RNG
+    srand(static_cast<unsigned int>(time(0)));
+
+    // Title Display
+    cout << "******************************************************************************" << endl;
+    cout << R"(
+     __  __       _   _       _____      _              __     ______
+    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
+    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
+    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
+    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____| )" << endl << endl;
+    cout << "******************************************************************************" << endl;
+    cout << "*    Welcome to Version 2 of the Awesome Math Tutor!        *" << endl;
+    cout << "******************************************************************************" << endl;
+
+    // Math Facts
+    cout << "   Un-fun math rules:" << endl << endl;
+    cout << "* No fun allowed, only mathematical equations." << endl;
+    cout << "* Laughing results in weekend detention." << endl;
+    cout << "* You must recite 1000 digits of Pi numbers at the start of each class period." << endl;
+    cout << "* If it seems easy, you're wrong." << endl;
+    cout << "******************************************************************************" << endl;
+
+    //basic query to get user name
+    cout << "Please enter your Username:" << endl;
+    getline(cin, username);
+    cout << "Welcome to the Math Tutor " << username << "!" << endl;
+
+    // Main Question Loop: Generates questions and repeats
+    do {
+        // Math Problem Variables
+        leftNum = rand() % numberRange + 1;
+        rightNum = rand() % numberRange + 1;
+
+        //Randomly select one of the four mathe operations
+        mathType = static_cast<MathType>(rand() % 4 + 1);
+
+        //Setting operators and calculate the correct answer
+        switch (mathType) {
+            case MT_ADD:
+                // Addition
+                mathOperator = '+';
+                correctAnswer = leftNum + rightNum;
+                break;
+
+            case MT_SUBTRACT:
+                // Subtraction
+                mathOperator = '-';
+
+                // Swap numbers (if needed) to stop negative answers
+                if (leftNum < rightNum) {
+                    temp = leftNum;
+                    leftNum = rightNum;
+                    rightNum = temp;
+                }
+                correctAnswer = leftNum - rightNum;
+                break;
+
+            case MT_MULTIPLY:
+                // Multiplication
+                mathOperator = 'x';
+                correctAnswer = leftNum * rightNum;
+                break;
+
+            case MT_DIVIDE:
+                // Division
+                mathOperator = '/';
+
+                //Multiply left by right so division produces whole number answers
+                correctAnswer = leftNum;
+                leftNum *= rightNum;
+                break;
+
+            default:
+                //End program if invalid operation is entered
+                cout << "Invalid question type: "
+                << static_cast<int>(mathType) << endl;
+                cout << "Program ended with an error -1" << endl;
+                return -1;
+        }//End of Switch (MathType)
+
+        //Repeat same question- unless answered correctly
+        // Give the user up to three attempts to answer question correct
+        for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
+
+            cout << endl << "[Level " << mathLevel << "]" << endl;
+            cout << "What is the answer to "
+                 << leftNum << " "
+                 << mathOperator << " "
+                 << rightNum << "?" << endl;
+
+            // Reject inputs that aren't numeric, clearing stream before another attempt
+            //If extraction fails, the condition turns to true
+            while (!(cin >> userAnswer)) { //Attempts to read input as integer. If not an integer, then cin enters failure
+                cout << "Invalid. Please enter a number: ";
+
+                //Clear failure state so cin can accept more inputs
+                cin.clear();
+
+                //Discard remaining invalid input through the newline so the same invalid characters aren't read twice
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            }
+
+            // Check answer
+            if (userAnswer == correctAnswer) {
+                cout << "You got it right. Good." << endl;
+
+                correctAnswers++;        //Count one correctly answered question
+                correctStreak++;        //Increase correct question streak
+                incorrectStreak = 0;    //Reset incorrect question streak
+
+                break;
+            }
+
+            else {
+                cout << "You got it wrong. Disappointing." << endl;
+
+                //Output how many attempts are left, or reveal answer
+                if (attempt < MAX_ATTEMPT_COUNT) {
+                    cout << "You have "
+                         << MAX_ATTEMPT_COUNT - attempt
+                         << " attempts left." << endl;
+                }
+                else {
+                    cout << "The correct answer was "
+                         << correctAnswer << endl;
+
+                    //Update Streaks
+                    incorrectStreak++;
+                    correctStreak = 0;
+
+                    //Count question incorrect
+                    totalIncorrect++;
+
+                }
+            }
+        }
+
+        // Level up (increase difficulty) after three correct questions in a row
+        if (correctStreak == 3) {
+            numberRange += RANGE_CHANGE;
+            mathLevel++;
+
+            //Announcing level up and new range
+            cout << endl << "LEVEL UP!" << endl;
+            cout << "You answered three questions correctly in a row!"
+                 << endl;
+            cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
+            cout << "Your new number range is 1 to "
+                 << numberRange << "." << endl;
+
+            correctStreak = 0;
+        }
+
+        //Level down (decrease difficulty) after three failed questions in a row
+        else if (incorrectStreak == 3) {
+            if (mathLevel > 1) {
+                mathLevel--;
+                numberRange -= RANGE_CHANGE;
+
+                //Announcing level down and new range
+                cout << endl << "LEVEL DOWN!" << endl;
+                cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
+                cout << "Your new number range is 1 to "
+                     << numberRange << "." << endl;
+            }
+
+            //User is at level 1, cannot level down anymore
+            else {
+                cout << "You are already at the minimum level."
+                     << endl;
+            }
+
+            //Reset streak of incorrect questions
+            incorrectStreak = 0;
+        }//End of incorrect streak check
+
+        // Used to get rid of the leftover newline from last input
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        // Continue prompt until user enters valid response
+        while (true) {
+            cout << "Would you like another question? (y/yes/n/no): ";
+            getline(cin, continueChoice);
+
+            // Convert response to lowercase
+            for (int i = 0; i < continueChoice.length(); i++) {
+                continueChoice.at(i) = tolower(continueChoice.at(i));
+            }
+
+            // Accept only "y," "yes," "n," or "no"
+            if (continueChoice == "y" || continueChoice == "yes" ||
+                continueChoice == "n" || continueChoice == "no") {
+                break;
+                }
+
+            cout << "Invalid input. Enter y, yes, n, or no." << endl;
+        }//End of while true loop
+
+        // Exit the main loop if the user chooses no
+        if (continueChoice == "n" || continueChoice == "no") {
+            break;
+        }
+    //End of do while loop
+    } while (continueChoice == "y" ||
+             continueChoice == "yes"); //end of do while loop
+
+
+    // End of program
+    cout << endl << "Thanks for playing, " << username << "!" << endl;
+    cout << "Questions answered correctly: "
+         << correctAnswers << endl;
+    cout << "Questions answered incorrectly: "
+     << totalIncorrect << endl;
+    cout << "Goodbye!" << endl;
+
+    return 0;
+}
