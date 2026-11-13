@@ -1,9 +1,9 @@
 /******************************************************************************************************************
- * Program......: MathTutorV5
- * Programmer(s): Eliu Paopao
+ * Program......: MathTutorV4
+ * Programmer(s): Eliu Paopao & Ian Mensah
  * Section(s)...: Section 2
- * Date.........: 11/13/2026
- * GitHub Repo..: https://github.com/ejpao/MathTutorV5
+ * Date.........: 10/30/26
+ * GitHub Repo..: https://github.com/ejpao/MathTutorV4.git
  * Description..:
     This program asks the user what their name is and welcomes them!
     It will also tell them some math fun facts and present them with some cool ASCII art.
@@ -29,6 +29,12 @@
 //Provides ability to use tolower() to change capitals to lowercases
 #include <cctype>
 
+//Provides ability to use vectors
+#include <vector>
+
+//Provides ability to use setw() and other various operators
+#include <iomanip>
+
 // Set Default Namespace
 using namespace std;
 
@@ -49,7 +55,7 @@ int main() {
     //Initialize Chars
     char mathOperator = '+';
 
-    //Initialize all counters, operands, and difficulty settings    int correctAnswers = 0;
+    //Initialize all counters, operands, and difficulty settings
     int totalIncorrect = 0;
     int leftNum = 0;
     int rightNum = 0;
@@ -61,33 +67,25 @@ int main() {
     int correctAnswers = 0;
     int incorrectStreak = 0;
     int mathLevel = 1;
+    int attempts = 0;
+    int totalQuestions = 0;
+    int averageCorrect = 0;
 
     //Constant Variables
     const int MAX_ATTEMPT_COUNT = 3;
     const int RANGE_CHANGE = 10;
 
+    //Declare 2D Vector
+    vector<vector<int>> questions;
+
     //Seed the RNG
     srand(static_cast<unsigned int>(time(0)));
 
-    // Title Display
-    cout << "******************************************************************************" << endl;
-    cout << R"(
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____| )" << endl << endl;
-    cout << "******************************************************************************" << endl;
-    cout << "*    Welcome to Version 2 of the Awesome Math Tutor!        *" << endl;
-    cout << "******************************************************************************" << endl;
+    DisplayProgramIntro();
 
-    // Math Facts
-    cout << "   Un-fun math rules:" << endl << endl;
-    cout << "* No fun allowed, only mathematical equations." << endl;
-    cout << "* Laughing results in weekend detention." << endl;
-    cout << "* You must recite 1000 digits of Pi numbers at the start of each class period." << endl;
-    cout << "* If it seems easy, you're wrong." << endl;
-    cout << "******************************************************************************" << endl;
+    using namespace std;
+
+    void DisplayProgramIntro();
 
     //basic query to get user name
     cout << "Please enter your Username:" << endl;
@@ -147,6 +145,15 @@ int main() {
                 return -1;
         }//End of Switch (MathType)
 
+        //Create new row to store info about current question
+        vector<int> row = {
+            mathLevel,
+            leftNum,
+            mathOperator,
+            rightNum,
+            correctAnswer
+        };
+
         //Repeat same question- unless answered correctly
         // Give the user up to three attempts to answer question correct
         for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
@@ -177,6 +184,9 @@ int main() {
                 correctStreak++;        //Increase correct question streak
                 incorrectStreak = 0;    //Reset incorrect question streak
 
+                //Store number of attempts used on said question
+                row.push_back(attempt);
+
                 break;
             }
 
@@ -200,9 +210,14 @@ int main() {
                     //Count question incorrect
                     totalIncorrect++;
 
+                    //Store zero to show incorrect question
+                    row.push_back(0);
                 }
             }
         }
+
+        //Add completed question row to 2D vector
+        questions.push_back(row);
 
         // Level up (increase difficulty) after three correct questions in a row
         if (correctStreak == 3) {
@@ -273,6 +288,55 @@ int main() {
     } while (continueChoice == "y" ||
              continueChoice == "yes"); //end of do while loop
 
+    //Beginning of Summary Report Display
+    cout << endl;
+    cout << "             Summary Report" << endl;
+    cout << "============================================" << endl;
+    cout << "Level       Question                  Attempts" << endl;
+    cout << "--------------------------------------------" << endl;
+
+    //Reset counters to calculate totals with what's in the 2D vector
+    correctAnswers = 0;
+    totalIncorrect = 0;
+//Loop through the 2D vector to display all questions
+for (int i = 0; i < questions.size(); i++) {
+    //Pull the current row's data
+    mathLevel = questions.at(i).at(0);
+    leftNum = questions.at(i).at(1);
+    mathOperator = questions.at(i).at(2);
+    rightNum = questions.at(i).at(3);
+    correctAnswer = questions.at(i).at(4);
+    attempts = questions.at(i).at(5);
+
+    //Display the question information
+    cout<<left<<setw(12)<<mathLevel;
+    cout<<left<<setw(3) <<leftNum;
+    cout<<mathOperator<<"";
+    cout<<rightNum<<"=";
+    cout<<setw(20)<<correctAnswer;
+
+    //Display the number of attempts or incorrect status
+    if (attempts !=0) {
+        cout << attempts << "\n";
+        correctAnswers++;
+    }
+    else {
+        cout <<"Incorrect" <<"\n";
+        totalIncorrect++;
+    }
+}
+    //Display summary totals
+    totalQuestions = questions.size();
+
+    cout<<"-------------------------------"<<endl;
+    cout<<"TotalQuestions: "<<totalQuestions<<endl;
+    cout<<"TotalCorrect: "<<correctAnswers<<endl;
+    cout<<"TotalIncorrect: "<<totalIncorrect<<endl;
+
+    averageCorrect = (correctAnswers*100)/totalQuestions;
+
+    cout<<"AverageCorrect: "<<averageCorrect<<"%"<<endl;
+
 
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;
@@ -284,3 +348,32 @@ int main() {
 
     return 0;
 }
+
+//Display Intro Function
+/**************************************************
+ *Displays Title, unfun math facts, and ASCII art
+/**************************************************/
+
+void displayProgramIntro()
+{
+    // Title Display
+    cout << "******************************************************************************" << endl;
+    cout << R"(
+     __  __       _   _   _____      _           __     ___  _
+    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / || |
+    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /| || |_
+    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V / |__   _|
+    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/     |_|   )" << endl << endl;
+    cout << "******************************************************************************" << endl;
+    cout << "*    Welcome to Version 4 of the Awesome Math Tutor!        *" << endl;
+    cout << "******************************************************************************" << endl;
+
+    // Math Facts
+    cout << "   Un-fun math rules:" << endl << endl;
+    cout << "* No fun allowed, only mathematical equations." << endl;
+    cout << "* Laughing results in weekend detention." << endl;
+    cout << "* You must recite 1000 digits of Pi numbers at the start of each class period." << endl;
+    cout << "* If it seems easy, you're wrong." << endl;
+    cout << "******************************************************************************" << endl;
+}
+//End of intro Display Intro
