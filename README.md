@@ -1,376 +1,77 @@
-# Math Tutor V2
+# Math Tutor V4
 
-<b>Table of Content</b>
+<b>Table of Contents</b>
 - [Summary](#summary)
 - [Maintainers](#maintainers)
 - [New Concepts Used](#new-concepts-used)
 - [Console Output Example](#console-output-example)
 
 ## Summary
-This is the second iteration of the MathTutor program. In this update, we added these features:
-- More customizable usernames
-- Customizable number of questions
-- Randomly generated numbers in each problem
-- Random chance for each question to use one of the four main math operations, (+, -, x, /)
-- Feedback on whether a question is answered right, wrong, or invalid
-- Simple scoring system that encourages users to get 100% of all answers correct
+This is the fourth iteration of the MathTutor! In this version you can:
+- Use all past features, such as:
+
+     -Use a custom username
+
+     -Receive (un) fun math facts
+
+     -Generate math questions
+
+But in this version, we've added the following!
+- Ability to ask any amount of randomized math questions
+- Asks user if they want to continue
+- Give user a summary report of:
+  
+     -Amount Correct
+  
+     -Amount Incorrect
+  
+     -Average Correct
+  
+     -All questions asked
 
 
 ## Maintainers
 [@ejpao](https://github.com/ejpao) Eliu Paopao
 
-[@kyleenaparnell](https://github.com/kyleenaparnell) Kyleena Parnell
+[@iannMensah](https://github.com/iannmensah) Ian Mensah
 
 
 ## New Concepts Used
-Switch:
-- We learned how to use a switch statement to randomly select a math operator. Based on this, the MathTutor was able to randomly choose from the 4 basic math operations and output a multitude of different arithmetic problems.
+- Vectors and 2D vectors to store and output Summary Report info
+- The iomanip library to allow for customization of summary report
+- Rows and pushback statements to store and index info into vectors
+- Setw() to help format our vectors and allow enough space for info
 
-Random
-- We used the #include <random> statement to allow for randomization of left and right integers and math operators, giving the MathTutor a wide variety of results to quiz students with.
+## Console Output Subtable
+### Console Output Examples
 
-For Loop
-- We learned about loops in class, so we decided to include a customizable loop in our code. This changes the MathTutor from a simple one question activity, to a multiple problem quiz.
+The following examples demonstrate the different outputs and interactions available in MathTutorV4.
 
-GetLine
-- The getline statement was used simply to allow a username to contain spaces and be as long as needed, by giving certain parameters within the statement itself.
+| Example | Console Output / Description |
+|:---|:---|
+| **Valid Answer** | User enters the correct answer. Displays `You got it right. Good.` |
+| **Invalid Answer** | User enters an incorrect answer. Displays `You got it wrong. Disappointing.` and the number of attempts remaining. |
+| **Three Incorrect Attempts** | After three incorrect attempts, displays the correct answer and records the question as incorrect. |
+| **Invalid Number Input** | User enters non-numeric characters. Displays `Invalid. Please enter a number:` until a valid number is entered. |
+| **Level Up** | After three consecutive correctly answered questions, increases the difficulty and number range. |
+| **Level Down** | After three consecutive incorrectly answered questions, decreases the difficulty and number range (if above Level 1). |
+| **Invalid Continuation Input** | User enters an invalid response when asked to continue. Displays `Invalid input. Enter y, yes, n, or no.` |
+| **Summary Report** | Displays all questions, difficulty levels, attempts used, total correct and incorrect answers, and average percentage correct. |
 
-Math Operators
-- The math operators were included in the switch cases, being addition, subtraction, multiplication, and division.
+#### Screenshots
 
-Comparison
-- We used a comparison operator (==) simply to evaluate whether or not an answer was correct by seeing if the user's answer is identical to the correct answer already computed by MathTutor.
+**Normal Gameplay**
 
-If Statements
-- We used an if statement to give the program different responses for correct and incorrect answers. The "Correct" message was printed if the user answer matched the computers, and the "Failure" message was the opposite.
+![Normal Gameplay](pictures/normal.png)
 
-## Console Output Testing Example
+**Gameplay Example**
 
-Correct Math Answers
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
+![Gameplay](pictures/Gameplay.png)
 
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
+**Level Down Example**
 
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
+![Level Down](pictures/leveldown.png)
 
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
+**Additional Console Output**
 
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-3
-
-What is the answer to 4 x 3?
-12
-
-You got it right. Good.
-
-What is the answer to 70 / 7?
-10
-
-You got it right. Good.
-
-What is the answer to 7 + 1?
-8
-
-You got it right. Good.
-
-Congratulations! You got a perfect score of 3 out of 3 questions correct!
-
-Process finished with exit code 0
-```
-
-Incorrect Math Answers
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
-
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
-
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
-
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
-
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-3
-
-What is the answer to 6 - 1?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 5
-You are a failure...
-
-What is the answer to 7 x 9?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 63
-You are a failure...
-
-What is the answer to 10 + 10?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 20
-You are a failure...
-
-You got 0 out of 3 questions correct, do some studying to get a perfect score!
-
-Process finished with exit code 0
-```
-
-Invalid Question Type
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
-
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
-
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
-
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
-
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-1
-
-Invalid question type: 6
-Program ended with an error -1
-Please report this problem to the developers.
-
-Process finished with exit code -1
-```
-
-[Back to Top](#math-tutor-v2)
-# Math Tutor V3
-
-<b>Table of Content</b>
-- [Summary](#summary)
-- [Maintainers](#maintainers)
-- [New Concepts Used](#new-concepts-used)
-- [Console Output Example](#console-output-testing-example)
-
-## Summary
-This is the third iteration of the MathTutor program. In this update, we added these features:
-- Use constant variables for the number of attempts, which are set to 3
-- Use constant variables for leveling up/down range change which is set to 10
-- Converted our math type to be an enum instead of int
-- Add leveling up/down logic
-  - 3 correct = level up by increase range by a constant variable of 10
-  - 3 incorrect = level down by decrease range by a constant variable of 10
-- Use a do-while for handling multiple questions
-- Use a for loop giving the user 3 attempts
-  - Add a while loop to validate numeric input
-  - Tell them how many attempts they have left
-- Tell the user if they are leveling up/down and what the new range is
-- Use a while loop to validate do you want to continue (y, yes, n, no) input
-
-
-## Maintainers
-[@ejpao](https://github.com/ejpao) Eliu Paopao
-
-[@kyleenaparnell](https://github.com/kyleenaparnell) Kyleena Parnell
-
-
-## New Concepts Used
-Leveling up:
-- We learned how to level the user up. This changes the range of numbers for the output of the random numbers to increase by 10.
-
-Leveling down:
-- We learned how to level the user down. This changes the range of numbers for the output of the random numbers to decrease by 10.
-
-Added enum:
-- We learned how to change the int variable type into an enum variable type to better fit the new program
-
-Clearing:
-- We learned how to clear any non-numeric inputs from the input section so that the program flows more smoothly.
-
-Loops:
-- We learned how to add a while loop
-- We learned how to add a for loop to be able to keep the user in a loop until they enter a valid awnser.
-- We learned how to add a for loop to give the user three attempts and inform them what level they are on.
-- We learned how to use a do-while to be able to ask the user if they want to continue after each question, and then either continue, or stop based on their awnser.
-
-
-## Console Output Testing Example
-
-Correct Math Answers
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
-
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
-
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
-
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
-
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-3
-
-What is the answer to 4 x 3?
-12
-
-You got it right. Good.
-
-What is the answer to 70 / 7?
-10
-
-You got it right. Good.
-
-What is the answer to 7 + 1?
-8
-
-You got it right. Good.
-
-Congratulations! You got a perfect score of 3 out of 3 questions correct!
-
-Process finished with exit code 0
-```
-
-Incorrect Math Answers
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
-
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
-
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
-
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
-
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-3
-
-What is the answer to 6 - 1?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 5
-You are a failure...
-
-What is the answer to 7 x 9?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 63
-You are a failure...
-
-What is the answer to 10 + 10?
-1
-
-You got it wrong. Disappointing.
-The correct answer was: 20
-You are a failure...
-
-You got 0 out of 3 questions correct, do some studying to get a perfect score!
-
-Process finished with exit code 0
-```
-
-Invalid Question Type
-```
-C:\Users\Keen\OneDrive\Desktop\MathTutorV2\cmake-build-debug\MathTutorV2.exe
-******************************************************************************
-
-     __  __       _   _       _____      _              __     ______
-    |  \/  | __ _| |_| |__   |_   _|   _| |_ ___  _ __  \ \   / /___ \
-    | |\/| |/ _` | __| '_ \    | || | | | __/ _ \| '__|  \ \ / /  __) |
-    | |  | | (_| | |_| | | |   | || |_| | || (_) | |      \ V /  / __/
-    |_|  |_|\__,_|\__|_| |_|   |_| \__,_|\__\___/|_|       \_/  |_____|
-
-******************************************************************************
-*    Welcome to Version 2 of the Awesome Math Tutor!        *
-******************************************************************************
-   Un-fun math rules:
-
-* No fun allowed, only mathematical equations.
-* Laughing results in weekend detention.
-* You must recite 1000 digits of Pi numbers at the start of each class period.
-* If it seems easy, you're wrong.
-******************************************************************************
-Please enter your Username:
-Treven Keen
-
-Welcome to the Math Tutor Treven Keen!
-How many math questions do you wish to answer?
-1
-
-Invalid question type: 6
-Program ended with an error -1
-Please report this problem to the developers.
-
-Process finished with exit code -1
-```
-
-[Back to Top](#math-tutor-v2)
+![Additional Screenshot](pictures/Screenshot%202026-11-03%20201137.png)
