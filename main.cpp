@@ -49,7 +49,6 @@ enum MathType {
 
 void DisplayProgramIntro();
 string GetUsername();
-
 int GetNumericValue();
 string AskToPlayAgain();
 void DisplaySummaryReport(const vector<vector<int> > &questions);
@@ -88,7 +87,7 @@ int main() {
     //Seed the RNG
     srand(static_cast<unsigned int>(time(0)));
 
-    using namespace std;
+    DisplayProgramIntro();
 
     //basic query to get user name
     cout << "Please enter your Username:" << endl;
@@ -272,7 +271,7 @@ int main() {
     cout << "Goodbye!" << endl;
 
     return 0;
-}
+}//End of Main
 
 /**************************************************
  *Displays Title, unfun math facts, and ASCII art
@@ -280,7 +279,7 @@ int main() {
  *Return: Void
 /**************************************************/
 //Display Intro Function
-void displayProgramIntro() {
+void DisplayProgramIntro() {
     // Title Display
     cout << "******************************************************************************" << endl;
     cout << R"(
@@ -301,9 +300,7 @@ void displayProgramIntro() {
     cout << "* If it seems easy, you're wrong." << endl;
     cout << "******************************************************************************" << endl;
 
-    return;
-}
-//End of intro Display Intro
+}//End of intro Display Intro
 
 /**************************************************
  *Displays Query for username
