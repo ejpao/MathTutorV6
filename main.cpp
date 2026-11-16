@@ -45,6 +45,15 @@ enum MathType {
     MT_DIVIDE,
 };
 
+//Function Prototypes
+
+void DisplayProgramIntro();
+string GetUsername();
+
+int GetNumericValue();
+string AskToPlayAgain();
+void DisplaySummaryReport(const vector<vector<int> > &questions);
+
 int main() {
     //Initialize math operator Enum
     MathType mathType = MT_ADD;
@@ -68,9 +77,6 @@ int main() {
     int correctAnswers = 0;
     int incorrectStreak = 0;
     int mathLevel = 1;
-    int attempts = 0;
-    int totalQuestions = 0;
-    int averageCorrect = 0;
 
     //Constant Variables
     const int MAX_ATTEMPT_COUNT = 3;
@@ -83,14 +89,6 @@ int main() {
     srand(static_cast<unsigned int>(time(0)));
 
     using namespace std;
-
-    //Function Prototypes
-
-    void DisplayProgramIntro();
-    string GetUsername();
-
-    int GetNumericValue();
-
 
     //basic query to get user name
     cout << "Please enter your Username:" << endl;
@@ -252,32 +250,158 @@ int main() {
         // Used to get rid of the leftover newline from last input
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-        // Continue prompt until user enters valid response
-        while (true) {
-            cout << "Would you like another question? (y/yes/n/no): ";
-            getline(cin, continueChoice);
-
-            // Convert response to lowercase
-            for (int i = 0; i < continueChoice.length(); i++) {
-                continueChoice.at(i) = tolower(continueChoice.at(i));
-            }
-
-            // Accept only "y," "yes," "n," or "no"
-            if (continueChoice == "y" || continueChoice == "yes" ||
-                continueChoice == "n" || continueChoice == "no") {
-                break;
-            }
-
-            cout << "Invalid input. Enter y, yes, n, or no." << endl;
-        } //End of while true loop
+        continueChoice = AskToPlayAgain();
 
         // Exit the main loop if the user chooses no
         if (continueChoice == "n" || continueChoice == "no") {
             break;
         }
         //End of do while loop
+
     } while (continueChoice == "y" ||
              continueChoice == "yes"); //end of do while loop
+
+    DisplaySummaryReport(questions);
+
+    // End of program
+    cout << endl << "Thanks for playing, " << username << "!" << endl;
+    cout << "Questions answered correctly: "
+            << correctAnswers << endl;
+    cout << "Questions answered incorrectly: "
+            << totalIncorrect << endl;
+    cout << "Goodbye!" << endl;
+
+    return 0;
+}
+
+/**************************************************
+ *Displays Title, unfun math facts, and ASCII art
+ *Parameters: None
+ *Return: Void
+/**************************************************/
+//Display Intro Function
+void displayProgramIntro() {
+    // Title Display
+    cout << "******************************************************************************" << endl;
+    cout << R"(
+     __  __       _   _   _____      _           __     ___  _
+    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / || |
+    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /| || |_
+    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V / |__   _|
+    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/     |_|   )" << endl << endl;
+    cout << "******************************************************************************" << endl;
+    cout << "*    Welcome to Version 4 of the Awesome Math Tutor!        *" << endl;
+    cout << "******************************************************************************" << endl;
+
+    // Math Facts
+    cout << "   Un-fun math rules:" << endl << endl;
+    cout << "* No fun allowed, only mathematical equations." << endl;
+    cout << "* Laughing results in weekend detention." << endl;
+    cout << "* You must recite 1000 digits of Pi numbers at the start of each class period." << endl;
+    cout << "* If it seems easy, you're wrong." << endl;
+    cout << "******************************************************************************" << endl;
+
+    return;
+}
+//End of intro Display Intro
+
+/**************************************************
+ *Displays Query for username
+ *Parameters: None
+ *Return: username
+/**************************************************/
+//Display Username Function
+string GetUserName() {
+    string username = "?";
+
+    //basic query to get user name
+    cout << "Please enter your Username:" << endl;
+    getline(cin, username);
+    cout << "Welcome to the Math Tutor " << username << "!" << endl;
+
+    return username;
+} //End of username function
+
+/**************************************************
+ *Keeps looping until user enters a number
+ *Parameters: None
+ *Return: User's input
+/**************************************************/
+//GetNumericValue function
+int GetNumericValue() {
+    //Declare/Initialize variable userAnswer
+    int userAnswer = 0;
+
+    // Reject inputs that aren't numeric, clearing stream before another attempt
+    //If extraction fails, the condition turns to true
+    while (!(cin >> userAnswer)) {
+        //Attempts to read input as integer. If not an integer, then cin enters failure
+        cout << "Invalid. Please enter a number: ";
+
+        //Clear failure state so cin can accept more inputs
+        cin.clear();
+
+        //Discard remaining invalid input through the newline so the same invalid characters aren't read twice
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    return userAnswer;
+} //End of GetNumericValue
+
+/**************************************************
+ *Let players loop through math questions
+ *Parameters: None
+ *Return: User's choice to continue or not
+/**************************************************/
+//AskToPlayAgain Function
+string AskToPlayAgain() {
+
+    //Declare/Initialize continueChoice
+    string continueChoice = "?";
+
+    // Continue prompt until user enters valid response
+    while (true) {
+        cout << "Would you like another question? (y/yes/n/no): ";
+        getline(cin, continueChoice);
+
+        // Convert response to lowercase
+        for (int i = 0; i < continueChoice.length(); i++) {
+            continueChoice.at(i) = tolower(continueChoice.at(i));
+        }
+
+        // Accept only "y," "yes," "n," or "no"
+        if (continueChoice == "y" || continueChoice == "yes" ||
+            continueChoice == "n" || continueChoice == "no") {
+            break;
+            }
+
+        cout << "Invalid input. Enter y, yes, n, or no." << endl;
+    } //End of while true loop
+
+    return continueChoice;
+}//End of AskToPlayAgain
+
+/**************************************************
+ *Displays summary report
+ *Parameters: 2d vector with all questions the user answered
+ *Return: void
+/**************************************************/
+//DisplaySummaryReport Function
+void DisplaySummaryReport(const vector<vector<int> > &questions) {
+
+    //Initialize all counters, operands, and difficulty settings
+    int mathLevel = 1;
+
+    int leftNum = 0;
+    char mathOperator = '+';
+    int rightNum = 0;
+
+    int totalIncorrect = 0;
+    int correctAnswer = 0;
+    int correctAnswers = 0;
+    int attempts = 0;
+    int totalQuestions = 0;
+    int averageCorrect = 0;
 
     //Beginning of Summary Report Display
     cout << endl;
@@ -326,88 +450,4 @@ int main() {
     averageCorrect = (correctAnswers * 100) / totalQuestions;
 
     cout << "AverageCorrect: " << averageCorrect << "%" << endl;
-
-
-    // End of program
-    cout << endl << "Thanks for playing, " << username << "!" << endl;
-    cout << "Questions answered correctly: "
-            << correctAnswers << endl;
-    cout << "Questions answered incorrectly: "
-            << totalIncorrect << endl;
-    cout << "Goodbye!" << endl;
-
-    return 0;
-}
-
-/**************************************************
- *Displays Title, unfun math facts, and ASCII art
- *Parameters: None
- *Return: Void
-/**************************************************/
-//Display Intro Function
-void displayProgramIntro() {
-    // Title Display
-    cout << "******************************************************************************" << endl;
-    cout << R"(
-     __  __       _   _   _____      _           __     ___  _
-    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / || |
-    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /| || |_
-    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V / |__   _|
-    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/     |_|   )" << endl << endl;
-    cout << "******************************************************************************" << endl;
-    cout << "*    Welcome to Version 4 of the Awesome Math Tutor!        *" << endl;
-    cout << "******************************************************************************" << endl;
-
-    // Math Facts
-    cout << "   Un-fun math rules:" << endl << endl;
-    cout << "* No fun allowed, only mathematical equations." << endl;
-    cout << "* Laughing results in weekend detention." << endl;
-    cout << "* You must recite 1000 digits of Pi numbers at the start of each class period." << endl;
-    cout << "* If it seems easy, you're wrong." << endl;
-    cout << "******************************************************************************" << endl;
-}
-
-//End of intro Display Intro
-
-/**************************************************
- *Displays Query for username
- *Parameters: None
- *Return: username
-/**************************************************/
-//Display Username Function
-string GetUserName() {
-    string username = "?";
-
-    //basic query to get user name
-    cout << "Please enter your Username:" << endl;
-    getline(cin, username);
-    cout << "Welcome to the Math Tutor " << username << "!" << endl;
-
-    return username;
-} //End of username function
-
-/**************************************************
- *Keeps looping until user enters a number
- *Parameters: None
- *Return: User's input
-/**************************************************/
-//GetNumericValue function
-int GetNumericValue() {
-    //Declare/Initialize variable userAnswer
-    int userAnswer = 0;
-
-    // Reject inputs that aren't numeric, clearing stream before another attempt
-    //If extraction fails, the condition turns to true
-    while (!(cin >> userAnswer)) {
-        //Attempts to read input as integer. If not an integer, then cin enters failure
-        cout << "Invalid. Please enter a number: ";
-
-        //Clear failure state so cin can accept more inputs
-        cin.clear();
-
-        //Discard remaining invalid input through the newline so the same invalid characters aren't read twice
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    }
-
-    return userAnswer;
-} //End of GetNumericValue
+}//End of DisplaySummaryReport
