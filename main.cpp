@@ -399,6 +399,7 @@ void DisplaySummaryReport(const vector<vector<int> > &questions) {
     int totalIncorrect = 0;
     int correctAnswer = 0;
     int correctAnswers = 0;
+
     int attempts = 0;
     int totalQuestions = 0;
     int averageCorrect = 0;
