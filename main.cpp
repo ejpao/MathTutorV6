@@ -42,7 +42,8 @@ enum MathType {
     MT_ADD = 1,
     MT_SUBTRACT,
     MT_MULTIPLY,
-    MT_DIVIDE,};
+    MT_DIVIDE,
+};
 
 int main() {
     //Initialize math operator Enum
@@ -76,16 +77,20 @@ int main() {
     const int RANGE_CHANGE = 10;
 
     //Declare 2D Vector
-    vector<vector<int>> questions;
+    vector<vector<int> > questions;
 
     //Seed the RNG
     srand(static_cast<unsigned int>(time(0)));
 
-    DisplayProgramIntro();
-
     using namespace std;
 
+    //Function Prototypes
+
     void DisplayProgramIntro();
+    string GetUsername();
+
+    int GetNumericValue();
+
 
     //basic query to get user name
     cout << "Please enter your Username:" << endl;
@@ -140,10 +145,10 @@ int main() {
             default:
                 //End program if invalid operation is entered
                 cout << "Invalid question type: "
-                << static_cast<int>(mathType) << endl;
+                        << static_cast<int>(mathType) << endl;
                 cout << "Program ended with an error -1" << endl;
                 return -1;
-        }//End of Switch (MathType)
+        } //End of Switch (MathType)
 
         //Create new row to store info about current question
         vector<int> row = {
@@ -157,51 +162,37 @@ int main() {
         //Repeat same question- unless answered correctly
         // Give the user up to three attempts to answer question correct
         for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
-
             cout << endl << "[Level " << mathLevel << "]" << endl;
             cout << "What is the answer to "
-                 << leftNum << " "
-                 << mathOperator << " "
-                 << rightNum << "?" << endl;
+                    << leftNum << " "
+                    << mathOperator << " "
+                    << rightNum << "?" << endl;
 
-            // Reject inputs that aren't numeric, clearing stream before another attempt
-            //If extraction fails, the condition turns to true
-            while (!(cin >> userAnswer)) { //Attempts to read input as integer. If not an integer, then cin enters failure
-                cout << "Invalid. Please enter a number: ";
-
-                //Clear failure state so cin can accept more inputs
-                cin.clear();
-
-                //Discard remaining invalid input through the newline so the same invalid characters aren't read twice
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            }
+            userAnswer = GetNumericValue();
 
             // Check answer
             if (userAnswer == correctAnswer) {
                 cout << "You got it right. Good." << endl;
 
-                correctAnswers++;        //Count one correctly answered question
-                correctStreak++;        //Increase correct question streak
-                incorrectStreak = 0;    //Reset incorrect question streak
+                correctAnswers++; //Count one correctly answered question
+                correctStreak++; //Increase correct question streak
+                incorrectStreak = 0; //Reset incorrect question streak
 
                 //Store number of attempts used on said question
                 row.push_back(attempt);
 
                 break;
-            }
-
-            else {
+            } else {
                 cout << "You got it wrong. Disappointing." << endl;
 
                 //Output how many attempts are left, or reveal answer
                 if (attempt < MAX_ATTEMPT_COUNT) {
                     cout << "You have "
-                         << MAX_ATTEMPT_COUNT - attempt
-                         << " attempts left." << endl;
-                }
-                else {
+                            << MAX_ATTEMPT_COUNT - attempt
+                            << " attempts left." << endl;
+                } else {
                     cout << "The correct answer was "
-                         << correctAnswer << endl;
+                            << correctAnswer << endl;
 
                     //Update Streaks
                     incorrectStreak++;
@@ -227,10 +218,10 @@ int main() {
             //Announcing level up and new range
             cout << endl << "LEVEL UP!" << endl;
             cout << "You answered three questions correctly in a row!"
-                 << endl;
+                    << endl;
             cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
             cout << "Your new number range is 1 to "
-                 << numberRange << "." << endl;
+                    << numberRange << "." << endl;
 
             correctStreak = 0;
         }
@@ -245,18 +236,18 @@ int main() {
                 cout << endl << "LEVEL DOWN!" << endl;
                 cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
                 cout << "Your new number range is 1 to "
-                     << numberRange << "." << endl;
+                        << numberRange << "." << endl;
             }
 
             //User is at level 1, cannot level down anymore
             else {
                 cout << "You are already at the minimum level."
-                     << endl;
+                        << endl;
             }
 
             //Reset streak of incorrect questions
             incorrectStreak = 0;
-        }//End of incorrect streak check
+        } //End of incorrect streak check
 
         // Used to get rid of the leftover newline from last input
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -275,16 +266,16 @@ int main() {
             if (continueChoice == "y" || continueChoice == "yes" ||
                 continueChoice == "n" || continueChoice == "no") {
                 break;
-                }
+            }
 
             cout << "Invalid input. Enter y, yes, n, or no." << endl;
-        }//End of while true loop
+        } //End of while true loop
 
         // Exit the main loop if the user chooses no
         if (continueChoice == "n" || continueChoice == "no") {
             break;
         }
-    //End of do while loop
+        //End of do while loop
     } while (continueChoice == "y" ||
              continueChoice == "yes"); //end of do while loop
 
@@ -298,64 +289,63 @@ int main() {
     //Reset counters to calculate totals with what's in the 2D vector
     correctAnswers = 0;
     totalIncorrect = 0;
-//Loop through the 2D vector to display all questions
-for (int i = 0; i < questions.size(); i++) {
-    //Pull the current row's data
-    mathLevel = questions.at(i).at(0);
-    leftNum = questions.at(i).at(1);
-    mathOperator = questions.at(i).at(2);
-    rightNum = questions.at(i).at(3);
-    correctAnswer = questions.at(i).at(4);
-    attempts = questions.at(i).at(5);
+    //Loop through the 2D vector to display all questions
+    for (int i = 0; i < questions.size(); i++) {
+        //Pull the current row's data
+        mathLevel = questions.at(i).at(0);
+        leftNum = questions.at(i).at(1);
+        mathOperator = questions.at(i).at(2);
+        rightNum = questions.at(i).at(3);
+        correctAnswer = questions.at(i).at(4);
+        attempts = questions.at(i).at(5);
 
-    //Display the question information
-    cout<<left<<setw(12)<<mathLevel;
-    cout<<left<<setw(3) <<leftNum;
-    cout<<mathOperator<<"";
-    cout<<rightNum<<"=";
-    cout<<setw(20)<<correctAnswer;
+        //Display the question information
+        cout << left << setw(12) << mathLevel;
+        cout << left << setw(3) << leftNum;
+        cout << mathOperator << "";
+        cout << rightNum << "=";
+        cout << setw(20) << correctAnswer;
 
-    //Display the number of attempts or incorrect status
-    if (attempts !=0) {
-        cout << attempts << "\n";
-        correctAnswers++;
+        //Display the number of attempts or incorrect status
+        if (attempts != 0) {
+            cout << attempts << "\n";
+            correctAnswers++;
+        } else {
+            cout << "Incorrect" << "\n";
+            totalIncorrect++;
+        }
     }
-    else {
-        cout <<"Incorrect" <<"\n";
-        totalIncorrect++;
-    }
-}
     //Display summary totals
     totalQuestions = questions.size();
 
-    cout<<"-------------------------------"<<endl;
-    cout<<"TotalQuestions: "<<totalQuestions<<endl;
-    cout<<"TotalCorrect: "<<correctAnswers<<endl;
-    cout<<"TotalIncorrect: "<<totalIncorrect<<endl;
+    cout << "-------------------------------" << endl;
+    cout << "TotalQuestions: " << totalQuestions << endl;
+    cout << "TotalCorrect: " << correctAnswers << endl;
+    cout << "TotalIncorrect: " << totalIncorrect << endl;
 
-    averageCorrect = (correctAnswers*100)/totalQuestions;
+    averageCorrect = (correctAnswers * 100) / totalQuestions;
 
-    cout<<"AverageCorrect: "<<averageCorrect<<"%"<<endl;
+    cout << "AverageCorrect: " << averageCorrect << "%" << endl;
 
 
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;
     cout << "Questions answered correctly: "
-         << correctAnswers << endl;
+            << correctAnswers << endl;
     cout << "Questions answered incorrectly: "
-     << totalIncorrect << endl;
+            << totalIncorrect << endl;
     cout << "Goodbye!" << endl;
 
     return 0;
 }
 
-//Display Intro Function
 /**************************************************
  *Displays Title, unfun math facts, and ASCII art
+ *Parameters: None
+ *Return: Void
 /**************************************************/
-
-void displayProgramIntro()
-{
+//Display Intro Function
+void displayProgramIntro() {
     // Title Display
     cout << "******************************************************************************" << endl;
     cout << R"(
@@ -376,4 +366,48 @@ void displayProgramIntro()
     cout << "* If it seems easy, you're wrong." << endl;
     cout << "******************************************************************************" << endl;
 }
+
 //End of intro Display Intro
+
+/**************************************************
+ *Displays Query for username
+ *Parameters: None
+ *Return: username
+/**************************************************/
+//Display Username Function
+string GetUserName() {
+    string username = "?";
+
+    //basic query to get user name
+    cout << "Please enter your Username:" << endl;
+    getline(cin, username);
+    cout << "Welcome to the Math Tutor " << username << "!" << endl;
+
+    return username;
+} //End of username function
+
+/**************************************************
+ *Keeps looping until user enters a number
+ *Parameters: None
+ *Return: User's input
+/**************************************************/
+//GetNumericValue function
+int GetNumericValue() {
+    //Declare/Initialize variable userAnswer
+    int userAnswer = 0;
+
+    // Reject inputs that aren't numeric, clearing stream before another attempt
+    //If extraction fails, the condition turns to true
+    while (!(cin >> userAnswer)) {
+        //Attempts to read input as integer. If not an integer, then cin enters failure
+        cout << "Invalid. Please enter a number: ";
+
+        //Clear failure state so cin can accept more inputs
+        cin.clear();
+
+        //Discard remaining invalid input through the newline so the same invalid characters aren't read twice
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    return userAnswer;
+} //End of GetNumericValue
