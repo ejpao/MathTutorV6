@@ -50,6 +50,7 @@ void DisplayProgramIntro();
 string GetUsername();
 int GetNumericValue();
 bool GiveThreeAttempts(string username, vector<int> &currentQuestion);
+void CheckForLevelChange(int &correctAnswers, int &totalIncorrect, int &mathLevel);
 string AskToPlayAgain();
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 
@@ -169,44 +170,7 @@ int main() {
         //Add completed question currentQuestion to 2D vector
         allQuestions.push_back(currentQuestion);
 
-        // Level up (increase difficulty) after three correct questions in a currentQuestion
-        if (correctStreak == 3) {
-            numberRange += RANGE_CHANGE;
-            mathLevel++;
-
-            //Announcing level up and new range
-            cout << endl << "LEVEL UP!" << endl;
-            cout << "You answered three questions correctly in a row!"
-                    << endl;
-            cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
-            cout << "Your new number range is 1 to "
-                    << numberRange << "." << endl;
-
-            correctStreak = 0;
-        }
-
-        //Level down (decrease difficulty) after three failed questions in a currentQuestion
-        else if (incorrectStreak == 3) {
-            if (mathLevel > 1) {
-                mathLevel--;
-                numberRange -= RANGE_CHANGE;
-
-                //Announcing level down and new range
-                cout << endl << "LEVEL DOWN!" << endl;
-                cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
-                cout << "Your new number range is 1 to "
-                        << numberRange << "." << endl;
-            }
-
-            //User is at level 1, cannot level down anymore
-            else {
-                cout << "You are already at the minimum level."
-                        << endl;
-            }
-
-            //Reset streak of incorrect questions
-            incorrectStreak = 0;
-        } //End of incorrect streak check
+        CheckForLevelChange(correctAnswers, totalIncorrect, mathLevel);
 
         // Used to get rid of the leftover newline from last input
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -367,6 +331,45 @@ bool GiveThreeAttempts(string username, vector<int> &currentQuestion) {
 }//End of GiveThreeAttempts function
 
 
+// Level up (increase difficulty) after three correct questions in a currentQuestion
+void CheckForLevelChange(int &correctAnswers, int &totalIncorrect, int &mathLevel) {}
+if (correctStreak == 3) {
+    numberRange += RANGE_CHANGE;
+    mathLevel++;
+
+    //Announcing level up and new range
+    cout << endl << "LEVEL UP!" << endl;
+    cout << "You answered three questions correctly in a row!"
+            << endl;
+    cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
+    cout << "Your new number range is 1 to "
+            << numberRange << "." << endl;
+
+    correctStreak = 0;
+}
+
+//Level down (decrease difficulty) after three failed questions in a currentQuestion
+else if (incorrectStreak == 3) {
+    if (mathLevel > 1) {
+        mathLevel--;
+        numberRange -= RANGE_CHANGE;
+
+        //Announcing level down and new range
+        cout << endl << "LEVEL DOWN!" << endl;
+        cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
+        cout << "Your new number range is 1 to "
+                << numberRange << "." << endl;
+    }
+
+    //User is at level 1, cannot level down anymore
+    else {
+        cout << "You are already at the minimum level."
+                << endl;
+    }
+
+    //Reset streak of incorrect questions
+    incorrectStreak = 0;
+} //End of incorrect streak check
 
 /**************************************************
  *Let players loop through math questions
