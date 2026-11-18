@@ -1,8 +1,8 @@
 /******************************************************************************************************************
- * Program......: MathTutorV4
- * Programmer(s): Eliu Paopao & Ian Mensah
+ * Program......: MathTutorV5
+ * Programmer(s): Eliu Paopao
  * Section(s)...: Section 2
- * Date.........: 10/30/26
+ * Date.........: 11/16/26
  * GitHub Repo..: https://github.com/ejpao/MathTutorV4.git
  * Description..:
     This program asks the user what their name is and welcomes them!
@@ -45,6 +45,10 @@ enum MathType {
     MT_DIVIDE,
 };
 
+//Constant Variables
+const int MAX_ATTEMPT_COUNT = 3;
+const int RANGE_CHANGE = 10;
+
 //Function Prototypes
 void DisplayProgramIntro();
 string GetUsername();
@@ -77,10 +81,6 @@ int main() {
     int correctAnswers = 0;
     int incorrectStreak = 0;
     int mathLevel = 1;
-
-    //Constant Variables
-    const int MAX_ATTEMPT_COUNT = 3;
-    const int RANGE_CHANGE = 10;
 
     //Declare 2D Vector
     vector<vector<int> > allQuestions;
@@ -161,9 +161,9 @@ int main() {
         bool isCorrect = GiveThreeAttempts(username, currentQuestion);
 
         if (isCorrect) {
-            correctStreak++;
+            correctAnswers++;
         }
-         else{
+        else{
             totalIncorrect++;
         }
 
@@ -332,44 +332,36 @@ bool GiveThreeAttempts(string username, vector<int> &currentQuestion) {
 
 
 // Level up (increase difficulty) after three correct questions in a currentQuestion
-void CheckForLevelChange(int &correctAnswers, int &totalIncorrect, int &mathLevel) {}
-if (correctStreak == 3) {
-    numberRange += RANGE_CHANGE;
-    mathLevel++;
+void CheckForLevelChange(int &correctStreak, int &incorrectStreak, int &mathLevel) {
 
-    //Announcing level up and new range
-    cout << endl << "LEVEL UP!" << endl;
-    cout << "You answered three questions correctly in a row!"
-            << endl;
-    cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
-    cout << "Your new number range is 1 to "
-            << numberRange << "." << endl;
+    // Level up (increase difficulty) after three correct questions
+    if (correctStreak == 3) {
+        mathLevel++;
 
-    correctStreak = 0;
+        cout << endl << "LEVEL UP!" << endl;
+        cout << "You answered three questions correctly in a row!" << endl;
+        cout << "You are now level " << "[" << mathLevel << "]." << endl;
+        cout << "Your new number range is 1 to " << (mathLevel * RANGE_CHANGE) << "." << endl;
+
+        correctStreak = 0;
+    }
+
+    // Level down (decrease difficulty) after three failed questions
+    else if (incorrectStreak == 3) {
+        if (mathLevel > 1) {
+            mathLevel--;
+
+            cout << endl << "LEVEL DOWN!" << endl;
+            cout << "You are now level " << "[" << mathLevel << "]." << endl;
+            cout << "Your new number range is 1 to " << (mathLevel * RANGE_CHANGE) << "." << endl;
+        }
+        else {
+            cout << "You are already at the minimum level." << endl;
+        }
+
+        incorrectStreak = 0;
+    }
 }
-
-//Level down (decrease difficulty) after three failed questions in a currentQuestion
-else if (incorrectStreak == 3) {
-    if (mathLevel > 1) {
-        mathLevel--;
-        numberRange -= RANGE_CHANGE;
-
-        //Announcing level down and new range
-        cout << endl << "LEVEL DOWN!" << endl;
-        cout << "You are now level " << "[" << mathLevel << "]" << "." << endl;
-        cout << "Your new number range is 1 to "
-                << numberRange << "." << endl;
-    }
-
-    //User is at level 1, cannot level down anymore
-    else {
-        cout << "You are already at the minimum level."
-                << endl;
-    }
-
-    //Reset streak of incorrect questions
-    incorrectStreak = 0;
-} //End of incorrect streak check
 
 /**************************************************
  *Let players loop through math questions
