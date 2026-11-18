@@ -51,7 +51,7 @@ void DisplayProgramIntro();
 string GetUsername();
 int GetNumericValue();
 string AskToPlayAgain();
-void DisplaySummaryReport(const vector<vector<int> > &questions);
+void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 
 int main() {
     //Initialize math operator Enum
@@ -82,7 +82,7 @@ int main() {
     const int RANGE_CHANGE = 10;
 
     //Declare 2D Vector
-    vector<vector<int> > questions;
+    vector<vector<int> > allQuestions;
 
     //Seed the RNG
     srand(static_cast<unsigned int>(time(0)));
@@ -100,7 +100,7 @@ int main() {
         leftNum = rand() % numberRange + 1;
         rightNum = rand() % numberRange + 1;
 
-        //Randomly select one of the four mathe operations
+        //Randomly select one of the four math operations
         mathType = static_cast<MathType>(rand() % 4 + 1);
 
         //Setting operators and calculate the correct answer
@@ -147,8 +147,8 @@ int main() {
                 return -1;
         } //End of Switch (MathType)
 
-        //Create new row to store info about current question
-        vector<int> row = {
+        //Create new currentQuestion to store info about current question
+        vector<int> currentQuestion = {
             mathLevel,
             leftNum,
             mathOperator,
@@ -176,7 +176,7 @@ int main() {
                 incorrectStreak = 0; //Reset incorrect question streak
 
                 //Store number of attempts used on said question
-                row.push_back(attempt);
+                currentQuestion.push_back(attempt);
 
                 break;
             } else {
@@ -199,15 +199,15 @@ int main() {
                     totalIncorrect++;
 
                     //Store zero to show incorrect question
-                    row.push_back(0);
+                    currentQuestion.push_back(0);
                 }
             }
         }
 
-        //Add completed question row to 2D vector
-        questions.push_back(row);
+        //Add completed question currentQuestion to 2D vector
+        allQuestions.push_back(currentQuestion);
 
-        // Level up (increase difficulty) after three correct questions in a row
+        // Level up (increase difficulty) after three correct questions in a currentQuestion
         if (correctStreak == 3) {
             numberRange += RANGE_CHANGE;
             mathLevel++;
@@ -223,7 +223,7 @@ int main() {
             correctStreak = 0;
         }
 
-        //Level down (decrease difficulty) after three failed questions in a row
+        //Level down (decrease difficulty) after three failed questions in a currentQuestion
         else if (incorrectStreak == 3) {
             if (mathLevel > 1) {
                 mathLevel--;
@@ -260,7 +260,7 @@ int main() {
     } while (continueChoice == "y" ||
              continueChoice == "yes"); //end of do while loop
 
-    DisplaySummaryReport(questions);
+    DisplaySummaryReport(allQuestions);
 
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;
@@ -413,7 +413,7 @@ void DisplaySummaryReport(const vector<vector<int> > &questions) {
     totalIncorrect = 0;
     //Loop through the 2D vector to display all questions
     for (int i = 0; i < questions.size(); i++) {
-        //Pull the current row's data
+        //Pull the current currentQuestion's data
         mathLevel = questions.at(i).at(0);
         leftNum = questions.at(i).at(1);
         mathOperator = questions.at(i).at(2);
