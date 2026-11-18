@@ -46,10 +46,10 @@ enum MathType {
 };
 
 //Function Prototypes
-
 void DisplayProgramIntro();
 string GetUsername();
 int GetNumericValue();
+bool GiveThreeAttempts(string username, vector<int> &currentQuestion);
 string AskToPlayAgain();
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 
@@ -157,51 +157,13 @@ int main() {
         };
 
         //Repeat same question- unless answered correctly
-        // Give the user up to three attempts to answer question correct
-        for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
-            cout << endl << "[Level " << mathLevel << "]" << endl;
-            cout << "What is the answer to "
-                    << leftNum << " "
-                    << mathOperator << " "
-                    << rightNum << "?" << endl;
+        bool isCorrect = GiveThreeAttempts(username, currentQuestion);
 
-            userAnswer = GetNumericValue();
-
-            // Check answer
-            if (userAnswer == correctAnswer) {
-                cout << "You got it right. Good." << endl;
-
-                correctAnswers++; //Count one correctly answered question
-                correctStreak++; //Increase correct question streak
-                incorrectStreak = 0; //Reset incorrect question streak
-
-                //Store number of attempts used on said question
-                currentQuestion.push_back(attempt);
-
-                break;
-            } else {
-                cout << "You got it wrong. Disappointing." << endl;
-
-                //Output how many attempts are left, or reveal answer
-                if (attempt < MAX_ATTEMPT_COUNT) {
-                    cout << "You have "
-                            << MAX_ATTEMPT_COUNT - attempt
-                            << " attempts left." << endl;
-                } else {
-                    cout << "The correct answer was "
-                            << correctAnswer << endl;
-
-                    //Update Streaks
-                    incorrectStreak++;
-                    correctStreak = 0;
-
-                    //Count question incorrect
-                    totalIncorrect++;
-
-                    //Store zero to show incorrect question
-                    currentQuestion.push_back(0);
-                }
-            }
+        if (isCorrect) {
+            correctStreak++;
+        }
+         else{
+            totalIncorrect++;
         }
 
         //Add completed question currentQuestion to 2D vector
@@ -344,6 +306,67 @@ int GetNumericValue() {
 
     return userAnswer;
 } //End of GetNumericValue
+
+/**************************************************
+ *Gives the user up to three attempts to answer a question correct
+ *Parameters: username to address user by name, and the currentQuestion's vector data
+ *Return: true if the question is answered correctly, otherwise false
+/**************************************************/
+//GiveThreeAttempts function
+// Give the user up to three attempts to answer question correct
+bool GiveThreeAttempts(string username, vector<int> &currentQuestion) {
+
+    int userAnswer = 0;
+    bool isCorrect = false;
+
+    //Pull the question's data out of the vector
+    int mathLevel = currentQuestion.at(0);
+    int leftNum = currentQuestion.at(1);
+    char mathOperator = static_cast<char>(currentQuestion.at(2));
+    int rightNum = currentQuestion.at(3);
+    int correctAnswer = currentQuestion.at(4);
+    int MAX_ATTEMPT_COUNT = currentQuestion.at(5);
+
+
+    for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
+        cout << endl << "[Level " << mathLevel << "]" << endl;
+        cout << "What is the answer to "
+                << leftNum << " "
+                << mathOperator << " "
+                << rightNum << "?" << endl;
+
+        userAnswer = GetNumericValue();
+
+        // Check answer
+        if (userAnswer == correctAnswer) {
+            isCorrect = true;
+            cout << "You got it right. Good." << endl;
+
+            //Store number of attempts used on said question
+            currentQuestion.push_back(attempt);
+
+            break;
+        } else {
+            cout << "You got it wrong. Disappointing." << endl;
+
+            //Output how many attempts are left, or reveal answer
+            if (attempt < MAX_ATTEMPT_COUNT) {
+                cout << "You have "
+                        << MAX_ATTEMPT_COUNT - attempt
+                        << " attempts left." << endl;
+            } else {
+                cout << "The correct answer was "
+                        << correctAnswer << endl;
+
+                //Store zero to show incorrect question
+                currentQuestion.push_back(0);
+            }
+        }
+    }
+    return isCorrect;
+}//End of GiveThreeAttempts function
+
+
 
 /**************************************************
  *Let players loop through math questions
