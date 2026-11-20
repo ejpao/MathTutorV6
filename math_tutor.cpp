@@ -221,8 +221,6 @@ bool GiveThreeAttempts(string username, vector<int> &currentQuestion) {
     char mathOperator = static_cast<char>(currentQuestion.at(2));
     int rightNum = currentQuestion.at(3);
     int correctAnswer = currentQuestion.at(4);
-    int MAX_ATTEMPT_COUNT = currentQuestion.at(5);
-
 
     for (int attempt = 1; attempt <= MAX_ATTEMPT_COUNT; attempt++) {
         cout << endl << "[Level " << mathLevel << "]" << endl;
