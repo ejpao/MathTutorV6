@@ -63,7 +63,7 @@ void DisplayProgramIntro() {
     | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V /  ___) |
     |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/  |____/ )" << endl << endl;
     cout << "******************************************************************************" << endl;
-    cout << "*    Welcome to Version 4 of the Awesome Math Tutor!        *" << endl;
+    cout << "*    Welcome to Version 5 of the Awesome Math Tutor!        *" << endl;
     cout << "******************************************************************************" << endl;
 
     // Math Facts
