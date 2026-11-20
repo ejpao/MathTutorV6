@@ -17,7 +17,7 @@ using namespace std;
 
 //Function Prototypes
 void DisplayProgramIntro();
-string GetUsername();
+string GetUserName();
 vector <int> GenerateRandomQuestion(int mathLevel);
 int GetNumericValue();
 bool GiveThreeAttempts(string username, vector<int> &currentQuestion);

@@ -371,10 +371,12 @@ void DisplaySummaryReport(const vector<vector<int> > &questions) {
 
         //Display the question information
         cout << left << setw(12) << mathLevel;
-        cout << left << setw(3) << leftNum;
-        cout << mathOperator << "";
-        cout << rightNum << "=";
-        cout << setw(20) << correctAnswer;
+        cout << left << setw(5) << leftNum;
+        cout << mathOperator;
+        cout << left << setw(5) << rightNum;
+
+        cout << "= ";
+        cout << left << setw(15) << correctAnswer;
 
         //Display the number of attempts or incorrect status
         if (attempts != 0) {
