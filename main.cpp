@@ -466,4 +466,4 @@ void DisplaySummaryReport(const vector<vector<int> > &questions) {
     averageCorrect = (correctAnswers * 100) / totalQuestions;
 
     cout << "AverageCorrect: " << averageCorrect << "%" << endl;
-}//End of DisplaySummaryReport function
+}//End of DisplaySummaryReport
