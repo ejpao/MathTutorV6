@@ -45,18 +45,19 @@ enum MathType {
     MT_DIVIDE,
 };
 
-//Constant Variables
-const int MAX_ATTEMPT_COUNT = 3;
-const int RANGE_CHANGE = 10;
-
 //Function Prototypes
 void DisplayProgramIntro();
 string GetUsername();
+vector <int> GenerateRandomQuestion(int mathLevel);
 int GetNumericValue();
 bool GiveThreeAttempts(string username, vector<int> &currentQuestion);
 void CheckForLevelChange(int &correctAnswers, int &totalIncorrect, int &mathLevel);
 string AskToPlayAgain();
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
+
+//Constant Variables
+const int MAX_ATTEMPT_COUNT = 3;
+const int RANGE_CHANGE = 10;
 
 int main() {
     //Initialize math operator Enum
@@ -97,65 +98,7 @@ int main() {
 
     // Main Question Loop: Generates questions and repeats
     do {
-        // Math Problem Variables
-        leftNum = rand() % numberRange + 1;
-        rightNum = rand() % numberRange + 1;
-
-        //Randomly select one of the four math operations
-        mathType = static_cast<MathType>(rand() % 4 + 1);
-
-        //Setting operators and calculate the correct answer
-        switch (mathType) {
-            case MT_ADD:
-                // Addition
-                mathOperator = '+';
-                correctAnswer = leftNum + rightNum;
-                break;
-
-            case MT_SUBTRACT:
-                // Subtraction
-                mathOperator = '-';
-
-                // Swap numbers (if needed) to stop negative answers
-                if (leftNum < rightNum) {
-                    temp = leftNum;
-                    leftNum = rightNum;
-                    rightNum = temp;
-                }
-                correctAnswer = leftNum - rightNum;
-                break;
-
-            case MT_MULTIPLY:
-                // Multiplication
-                mathOperator = 'x';
-                correctAnswer = leftNum * rightNum;
-                break;
-
-            case MT_DIVIDE:
-                // Division
-                mathOperator = '/';
-
-                //Multiply left by right so division produces whole number answers
-                correctAnswer = leftNum;
-                leftNum *= rightNum;
-                break;
-
-            default:
-                //End program if invalid operation is entered
-                cout << "Invalid question type: "
-                        << static_cast<int>(mathType) << endl;
-                cout << "Program ended with an error -1" << endl;
-                return -1;
-        } //End of Switch (MathType)
-
-        //Create new currentQuestion to store info about current question
-        vector<int> currentQuestion = {
-            mathLevel,
-            leftNum,
-            mathOperator,
-            rightNum,
-            correctAnswer
-        };
+        vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
 
         //Repeat same question- unless answered correctly
         bool isCorrect = GiveThreeAttempts(username, currentQuestion);
@@ -244,6 +187,90 @@ string GetUserName() {
 
     return username;
 } //End of username function
+
+/**************************************************
+ *Generate random numbers to be used to setup random question
+ *Parameters: mathLevel used to determine the range of numbers
+*Return: vector{mathLevel, leftNum, mathOperator, rightNum, correctAnswer};
+/**************************************************/
+//GenerateRandomQuestion function
+vector<int> GenerateRandomQuestion(int mathLevel) {
+
+    //Initialize math operator Enum
+    MathType mathType = MT_ADD;
+
+    //Initialize Chars
+    char mathOperator = '+';
+
+    //Initialize Ints
+    int totalIncorrect = 0;
+    int leftNum = 0;
+    int rightNum = 0;
+    int correctAnswer = 0;
+    int temp = 0;
+    int numberRange = mathLevel * RANGE_CHANGE;
+
+    // Math Problem Variables
+    leftNum = rand() % numberRange + 1;
+    rightNum = rand() % numberRange + 1;
+
+    //Randomly select one of the four math operations
+    mathType = static_cast<MathType>(rand() % 4 + 1);
+
+    //Setting operators and calculate the correct answer
+    switch (mathType) {
+        case MT_ADD:
+            // Addition
+            mathOperator = '+';
+            correctAnswer = leftNum + rightNum;
+            break;
+
+        case MT_SUBTRACT:
+            // Subtraction
+            mathOperator = '-';
+
+            // Swap numbers (if needed) to stop negative answers
+            if (leftNum < rightNum) {
+                temp = leftNum;
+                leftNum = rightNum;
+                rightNum = temp;
+            }
+            correctAnswer = leftNum - rightNum;
+            break;
+
+        case MT_MULTIPLY:
+            // Multiplication
+            mathOperator = 'x';
+            correctAnswer = leftNum * rightNum;
+            break;
+
+        case MT_DIVIDE:
+            // Division
+            mathOperator = '/';
+
+            //Multiply left by right so division produces whole number answers
+            correctAnswer = leftNum;
+            leftNum *= rightNum;
+            break;
+
+        default:
+            //End program if invalid operation is entered
+            cout << "Invalid question type: "
+                    << static_cast<int>(mathType) << endl;
+            cout << "Program ended with an error -1" << endl;
+            exit (-1);//End program
+    } //End of Switch (MathType)
+
+    //Create new currentQuestion to store info about current question
+    //Return vector with current question's data
+    return {
+        mathLevel,
+        leftNum,
+        mathOperator,
+        rightNum,
+        correctAnswer
+    };
+}//end of GenerateRandomQuestion
 
 /**************************************************
  *Keeps looping until user enters a number
