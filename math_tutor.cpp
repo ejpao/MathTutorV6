@@ -57,11 +57,11 @@ void DisplayProgramIntro() {
     // Title Display
     cout << "******************************************************************************" << endl;
     cout << R"(
-     __  __       _   _   _____      _           __     ___  _
-    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / || |
-    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /| || |_
-    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V / |__   _|
-    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/     |_|   )" << endl << endl;
+     __  __       _   _   _____      _           __     ______
+    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / ___|
+    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /|___ \
+    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V /  ___) |
+    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/  |____/ )" << endl << endl;
     cout << "******************************************************************************" << endl;
     cout << "*    Welcome to Version 4 of the Awesome Math Tutor!        *" << endl;
     cout << "******************************************************************************" << endl;
@@ -260,7 +260,12 @@ bool GiveThreeAttempts(string username, vector<int> &currentQuestion) {
     return isCorrect;
 }//End of GiveThreeAttempts function
 
-
+/**************************************************
+ *Let players loop through math questions
+ *Parameters: None
+ *Return: User's choice to continue or not
+/**************************************************/
+//CheckForLevelChange function
 // Level up (increase difficulty) after three correct questions in a currentQuestion
 void CheckForLevelChange(int &correctStreak, int &incorrectStreak, int &mathLevel) {
 
