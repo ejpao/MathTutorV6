@@ -1,4 +1,4 @@
-# Math Tutor V4
+# Math Tutor V5
 
 <b>Table of Contents</b>
 - [Summary](#summary)
@@ -7,16 +7,15 @@
 - [Console Output Example](#console-output-example)
 
 ## Summary
-This is the fourth iteration of the MathTutor! In this version you can:
+This is the fifth iteration of the MathTutor! In this version you can:
 - Use all past features, such as:
 
      -Use a custom username
-
+  
      -Receive (un) fun math facts
 
      -Generate math questions
-
-But in this version, we've added the following!
+  
 - Ability to ask any amount of randomized math questions
 - Asks user if they want to continue
 - Give user a summary report of:
@@ -29,12 +28,19 @@ But in this version, we've added the following!
   
      -All questions asked
 
+In this iteration, the code has been separated into the following functions:
+
+- DisplayProgramIntro
+- GetUserName
+- GenerateRandomQuestion
+- GetNumericValue
+- GiveThreeAttempts
+- CheckForLevelChange
+- AskToPlayAgain
+- DisplaySummaryReport
 
 ## Maintainers
 [@ejpao](https://github.com/ejpao) Eliu Paopao
-
-[@iannMensah](https://github.com/iannmensah) Ian Mensah
-
 
 ## New Concepts Used
 - Vectors and 2D vectors to store and output Summary Report info
