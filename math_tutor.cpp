@@ -29,6 +29,12 @@
 //Provides ability to use setw() and other various operators
 #include <iomanip>
 
+//Allows for creation of files and their input/output
+#include <fstream>
+
+//Provides runtime_error
+#include <stdexcept>
+
 //Accesses the math_tutor.h header file to allow program to use functions
 #include "math_tutor.h"
 
@@ -45,6 +51,7 @@ enum MathType {
 //Constant Variables
 const int MAX_ATTEMPT_COUNT = 3;
 const int RANGE_CHANGE = 10;
+const string FILE_NAME = "mathtutor.txt";
 
 
 /**************************************************
@@ -304,32 +311,23 @@ void CheckForLevelChange(int &correctStreak, int &incorrectStreak, int &mathLeve
  *Return: User's choice to continue or not
 /**************************************************/
 //AskToPlayAgain Function
-string AskToPlayAgain() {
+string YesNoQuestion(string question) {
 
     //Declare/Initialize continueChoice
     string continueChoice = "?";
 
-    // Continue prompt until user enters valid response
-    while (true) {
-        cout << "Would you like another question? (y/yes/n/no): ";
-        getline(cin, continueChoice);
+    cout << question << "(y/n): ";
+    getline(cin, continueChoice);
 
-        // Convert response to lowercase
-        for (int i = 0; i < continueChoice.length(); i++) {
-            continueChoice.at(i) = tolower(continueChoice.at(i));
-        }
-
-        // Accept only "y," "yes," "n," or "no"
-        if (continueChoice == "y" || continueChoice == "yes" ||
-            continueChoice == "n" || continueChoice == "no") {
-            break;
-            }
+    while (continueChoice !="y" && continueChoice != "n" &&
+        continueChoice != "yes" && continueChoice != "no") {}
 
         cout << "Invalid input. Enter y, yes, n, or no." << endl;
-    } //End of while true loop
+    getline(cin, continueChoice);
+    }
 
     return continueChoice;
-}//End of AskToPlayAgain
+//End of AskToPlayAgain
 
 /**************************************************
  *Displays summary report
