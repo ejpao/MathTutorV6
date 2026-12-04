@@ -329,6 +329,11 @@ string YesNoQuestion(string question) {
     return continueChoice;
 //End of AskToPlayAgain
 
+void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
+    string continueChoice;
+    ofstream outputFile;
+}
+
 /**************************************************
  *Displays summary report
  *Parameters: 2d vector with all questions the user answered
