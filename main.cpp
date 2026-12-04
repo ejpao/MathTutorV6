@@ -13,7 +13,7 @@
 //Provides consol input/output through cin and cout
 #include <iostream>
 
-//Provides string class and getline() function
+//Provides string class and getline() functions
 #include <string>
 
 //Provides rand() and srand() functions

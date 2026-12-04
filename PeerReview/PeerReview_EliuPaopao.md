@@ -1,6 +1,6 @@
 # Eliu Paopao
 
-## Partner: Kyleena Parnell
+## Partner: Keston
 
 ---
 

@@ -8,7 +8,7 @@
  *****************************************************************************************************************/
 
 // Include Libraries
-//Provides consol input/output through cin and cout
+//Provides console input/output through cin and cout
 #include <iostream>
 
 //Provides string class and getline() function
