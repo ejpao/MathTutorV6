@@ -86,7 +86,7 @@ int main() {
         // Used to get rid of the leftover newline from last input
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-        string continueChoice = YesNoQuestion("Would you like to play again?");
+        continueChoice = YesNoQuestion("Would you like to play again?");
 
         // Exit the main loop if the user chooses no
         if (continueChoice == "n" || continueChoice == "no") {
@@ -98,6 +98,13 @@ int main() {
              continueChoice == "yes"); //end of do while loop
 
     DisplaySummaryReport(allQuestions);
+
+    try {
+        SaveCurrentGame(allQuestions);
+    }
+    catch (const runtime_error& error) {
+        cout << "Error: " << error.what() << endl;
+    }
 
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;

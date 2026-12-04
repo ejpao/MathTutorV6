@@ -310,29 +310,70 @@ void CheckForLevelChange(int &correctStreak, int &incorrectStreak, int &mathLeve
  *Parameters: None
  *Return: User's choice to continue or not
 /**************************************************/
-//AskToPlayAgain Function
-string YesNoQuestion(string question) {
+// YesNoQuestion Function
+string YesNoQuestion(string question)
+{
+    // Declare/Initialize userInput
+    string userInput = "?";
 
-    //Declare/Initialize continueChoice
-    string continueChoice = "?";
+    cout << question << " (y/n): ";
+    getline(cin, userInput);
 
-    cout << question << "(y/n): ";
-    getline(cin, continueChoice);
-
-    while (continueChoice !="y" && continueChoice != "n" &&
-        continueChoice != "yes" && continueChoice != "no") {}
-
+    // Keep asking until the user enters a valid response
+    while (userInput != "y" && userInput != "n" &&
+           userInput != "yes" && userInput != "no")
+    {
         cout << "Invalid input. Enter y, yes, n, or no." << endl;
-    getline(cin, continueChoice);
+        getline(cin, userInput);
     }
 
-    return continueChoice;
-//End of AskToPlayAgain
+    return userInput;
+}//End of YesNoQuestion
 
+/**************************************************
+ *Allows players to save the current game
+ *Parameters: None
+ *Return: User's choice to save or not
+/**************************************************/
 void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
+
+    //Initialize Variables
     string continueChoice;
     ofstream outputFile;
-}
+
+    //Ask user if they want to save
+    continueChoice = YesNoQuestion("Would you like to save your game?");
+
+    if (continueChoice == "n" || continueChoice == "no") {
+        cout << "Game save terminated." << endl;
+        return;
+    }
+
+    //Display Saving Game message
+    cout << "Saving game..." << endl;
+
+    //Open output file
+    outputFile.open(FILE_NAME);
+
+    //Make sure file opened
+    if (!outputFile.is_open()) {
+        throw runtime_error("Unable to open save file.");
+    }
+
+    //Writing questions into file
+    for (int i = 0; i < allQuestion.size(); i++) {
+        for (int j = 0; j < allQuestion.at(i).size(); j++) {
+            outputFile << allQuestion.at(i).at(j) << " ";
+        }
+        outputFile << endl;
+    }
+
+    //Close file
+    outputFile.close();
+
+    //Confirm
+    cout << allQuestion.size() << " questions saved." << endl;
+}//End of SaveCurrentGame function
 
 /**************************************************
  *Displays summary report
