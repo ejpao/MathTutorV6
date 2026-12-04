@@ -1,9 +1,9 @@
 /******************************************************************************************************************
-* Program......: MathTutorV5
- * Programmer(s): Eliu Paopao
+ * Program......: MathTutorV6
+ * Programmer(s): Eliu Paopao & Keston Krupicka
  * Section(s)...: Section 2
- * Date.........: 11/16/26
- * GitHub Repo..: https://github.com/ejpao/MathTutorV4.git
+ * Date.........: 12/8/26
+ * GitHub Repo..: https://github.com/ejpao/MathTutorV6
  * Description..:
     This program asks the user what their name is and welcomes them!
     It will also tell them some math fun facts and present them with some cool ASCII art.
