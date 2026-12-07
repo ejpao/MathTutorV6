@@ -84,6 +84,6 @@ The following examples demonstrate the different outputs and interactions availa
 
 ![Level Down](Pictures/LvlUp.png)
 
-**Additional Console Output**
+**Saving A Game**
 
-![Additional Screenshot](pictures/Screenshot%202026-11-03%20201137.png)
+![Game Save](Pictures/SaveExample.png)
