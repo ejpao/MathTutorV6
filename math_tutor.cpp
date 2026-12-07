@@ -1,10 +1,11 @@
 /******************************************************************************************************************
- * Program......: MathTutorV6
- * Programmer(s): Eliu Paopao & Keston Krupicka
- * Section(s)...: Section 2
- * Date.........: 12/8/26
- * GitHub Repo..: https://github.com/ejpao/MathTutorV6
- * Description..: Code file to store the code in each function. Called by header file to run through the code.
+ * Program......:   MathTutorV6
+ * Programmer(s):   Eliu Paopao & Keston Krupicka
+ * Section(s)...:   Section 2
+ * Date.........:   12/8/26
+ * GitHub Repo..:   https://github.com/ejpao/MathTutorV6
+ * Description..:   Contains code of the functions declared in math_tutor.h. Handles generation of questions,
+ *                  user input, level up and down logic, summary report, and more.
  *****************************************************************************************************************/
 
 // Include Libraries
@@ -64,13 +65,13 @@ void DisplayProgramIntro() {
     // Title Display
     cout << "******************************************************************************" << endl;
     cout << R"(
-     __  __       _   _   _____      _           __     ______
-    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / ___|
-    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / /|___ \
-    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V /  ___) |
-    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/  |____/ )" << endl << endl;
+     __  __       _   _   _____      _           __     ____
+    |  \/  | __ _| |_| |_|_   _|   _| |_ ___  _ _\ \   / / /_
+    | |\/| |/ _` | __| '_ \| || | | | __/ _ \| '__\ \ / / '_ \
+    | |  | | (_| | |_| | | | || |_| | || (_) | |   \ V /| (_) |
+    |_|  |_|\__,_|\__|_| |_|_| \__,_|\__\___/|_|    \_/  \___/ )" << endl << endl;
     cout << "******************************************************************************" << endl;
-    cout << "*    Welcome to Version 5 of the Awesome Math Tutor!        *" << endl;
+    cout << "*    Welcome to Version 6 of the Awesome Math Tutor!        *" << endl;
     cout << "******************************************************************************" << endl;
 
     // Math Facts
@@ -84,7 +85,7 @@ void DisplayProgramIntro() {
 }//End of intro Display Intro
 
 /**************************************************
- *Displays Query for username
+ *Displays Query for username and gives a welcome message
  *Parameters: None
  *Return: username
 /**************************************************/
@@ -115,7 +116,6 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
     char mathOperator = '+';
 
     //Initialize Ints
-    int totalIncorrect = 0;
     int leftNum = 0;
     int rightNum = 0;
     int correctAnswer = 0;
@@ -303,12 +303,12 @@ void CheckForLevelChange(int &correctStreak, int &incorrectStreak, int &mathLeve
     }
 }
 
+// YesNoQuestion Function
 /**************************************************
- *Let players loop through math questions
- *Parameters: None
+ *Gives players a yes-no question and loops in invalid input is given
+ *Parameters: Question Displayed to player
  *Return: User's choice to continue or not
 /**************************************************/
-// YesNoQuestion Function
 string YesNoQuestion(string question)
 {
     // Declare/Initialize userInput
@@ -328,10 +328,12 @@ string YesNoQuestion(string question)
     return userInput;
 }//End of YesNoQuestion
 
+//SaveCurrentGame function
 /**************************************************
- *Allows players to save the current game
- *Parameters: None
- *Return: User's choice to save or not
+ *Allows players to save the current game and writes questions into a file
+ *Parameters: allQuestion
+ *Return: Void
+ *Throws: runtime_error if save can't be opened
 /**************************************************/
 void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
 
@@ -373,12 +375,12 @@ void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
     cout << allQuestion.size() << " questions saved." << endl;
 }//End of SaveCurrentGame function
 
+//LoadPreviousGame function
 /**************************************************
  *Allows players to load and continue pervious games
  *Parameters: Previous game
  *Return: mathLevel
 /**************************************************/
-
 int LoadPreviousGame(vector<vector<int>>& allQuestion) {
     //Initialize Variables
     string userInput;
