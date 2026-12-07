@@ -36,17 +36,21 @@ In this iteration, the code has been separated into the following functions:
 - GetNumericValue
 - GiveThreeAttempts
 - CheckForLevelChange
+- YesNoQuestion      **(New!)**
+- SaveCurrentGame      **(New!)**
+- LoadPreviousGame      **(New!)**
 - AskToPlayAgain
 - DisplaySummaryReport
 
 ## Maintainers
 [@ejpao](https://github.com/ejpao) Eliu Paopao
+[@ejpao](https://github.com/kekrup24) Keston Krupricka
 
 ## New Concepts Used
-- Vectors and 2D vectors to store and output Summary Report info
-- The iomanip library to allow for customization of summary report
-- Rows and pushback statements to store and index info into vectors
-- Setw() to help format our vectors and allow enough space for info
+- Files and File Streams
+-      -Used the include <fstream> to allow for creation of a file to store past questions/answers
+- Try-Catch Statements
+-      - Used try-catch statements to catch and handle runtime errors gracefully, without the entire program crashing
 
 ## Console Output Subtable
 ### Console Output Examples
