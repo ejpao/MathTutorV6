@@ -1,4 +1,4 @@
-# Math Tutor V5
+# Math Tutor V6
 
 <b>Table of Contents</b>
 - [Summary](#summary)
@@ -6,27 +6,20 @@
 - [New Concepts Used](#new-concepts-used)
 - [Console Output Example](#console-output-example)
 
+---
+
 ## Summary
-This is the fifth iteration of the MathTutor! In this version you can:
-- Use all past features, such as:
-
-     -Use a custom username
-  
-     -Receive (un) fun math facts
-
-     -Generate math questions
-  
+This is the sixth iteration of the MathTutor! In this version you can:
 - Ability to ask any amount of randomized math questions
 - Asks user if they want to continue
+- Asks user if they want to save their current game
+- Asks user if they want to load a previous, saved game
 - Give user a summary report of:
-  
-     -Amount Correct
-  
-     -Amount Incorrect
-  
-     -Average Correct
-  
-     -All questions asked
+-      -Amount Correct, Amount Incorrect, Average Correct, All questions asked
+- Use all past features, such as:
+-     -Use a custom username, Receive (un) fun math facts, Generate math questions
+
+---
 
 In this iteration, the code has been separated into the following functions:
 
@@ -42,15 +35,22 @@ In this iteration, the code has been separated into the following functions:
 - AskToPlayAgain
 - DisplaySummaryReport
 
+---
+
 ## Maintainers
 [@ejpao](https://github.com/ejpao) Eliu Paopao
+
 [@ejpao](https://github.com/kekrup24) Keston Krupricka
+
+---
 
 ## New Concepts Used
 - Files and File Streams
 -      -Used the include <fstream> to allow for creation of a file to store past questions/answers
 - Try-Catch Statements
 -      - Used try-catch statements to catch and handle runtime errors gracefully, without the entire program crashing
+
+---
 
 ## Console Output Subtable
 ### Console Output Examples
