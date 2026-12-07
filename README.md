@@ -72,7 +72,7 @@ The following examples demonstrate the different outputs and interactions availa
 
 **Normal Gameplay**
 
-![Normal Gameplay](pictures/normal.png)
+![Opening Banner](Pictures/OpeningBanner.png)
 
 **Gameplay Example**
 
