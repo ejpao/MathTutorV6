@@ -121,7 +121,6 @@ int main() {
         cout << "Error: " << error.what() << endl;
     }
 
-
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;
     cout << "Questions answered correctly: "

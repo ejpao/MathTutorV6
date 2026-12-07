@@ -375,8 +375,8 @@ void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
 
 /**************************************************
  *Allows players to load and continue pervious games
- *Parameters:
- *Return:
+ *Parameters: Previous game
+ *Return: mathLevel
 /**************************************************/
 
 int LoadPreviousGame(vector<vector<int>>& allQuestion) {
