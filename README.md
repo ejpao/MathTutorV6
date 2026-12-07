@@ -70,17 +70,19 @@ The following examples demonstrate the different outputs and interactions availa
 
 #### Screenshots
 
-**Normal Gameplay**
+**Opening Banner**
 
-![Opening Banner](Pictures/OpeningBanner.png)
+![Opening Banner](Pictures/Banner.png)
 
-**Gameplay Example**
+**Loading a Save**
 
-![Gameplay](pictures/Gameplay.png)
+![Opening Banner](Pictures/LoadSaveCurrentSave.png)
 
-**Level Down Example**
+**Level Down/Up Example**
 
-![Level Down](pictures/leveldown.png)
+![Level Down](Pictures/LvlDown.png)
+
+![Level Down](Pictures/LvlUp.png)
 
 **Additional Console Output**
 
