@@ -165,12 +165,10 @@ vector<int> GenerateRandomQuestion(int mathLevel) {
             leftNum *= rightNum;
             break;
 
-        default:
-            //End program if invalid operation is entered
-            cout << "Invalid question type: "
-                    << static_cast<int>(mathType) << endl;
-            cout << "Program ended with an error -1" << endl;
-            exit (-1);//End program
+        default://End program if invalid operation is entered
+            //Throw Runtime error if question is invalid
+            throw runtime_error("Invalid question type.");
+
     } //End of Switch (MathType)
 
     //Create new currentQuestion to store info about current question
@@ -374,6 +372,64 @@ void SaveCurrentGame(const vector<vector<int>>& allQuestion) {
     //Confirm
     cout << allQuestion.size() << " questions saved." << endl;
 }//End of SaveCurrentGame function
+
+/**************************************************
+ *Allows players to load and continue pervious games
+ *Parameters:
+ *Return:
+/**************************************************/
+
+int LoadPreviousGame(vector<vector<int>>& allQuestion) {
+    //Initialize Variables
+    string userInput;
+    ifstream inputFile;
+
+    int mathLevel = 1;
+    int leftNum;
+    int mathOperator;
+    int rightNum;
+    int correctAnswer;
+    int attempts;
+
+    //Try to open input file
+    inputFile.open(FILE_NAME);
+
+    //Check to make sure file exists
+    if (!inputFile.is_open()) {
+        cout << "No previous game found. Good Luck!" << endl;
+        return mathLevel;
+    }
+
+    //Ask to load previous game
+    userInput = YesNoQuestion("Would you like to load your previous game?");
+    if (userInput == "n" || userInput == "no") {
+        cout << "Game load terminated." << endl;
+        inputFile.close();
+        return mathLevel;
+    }
+
+    //Display loading message
+    cout << "Loading previous game..." << endl;
+
+    //Read each question from file
+    while (inputFile >> mathLevel >> leftNum >> mathOperator >> rightNum >> correctAnswer >> attempts) {
+        //Add question to vector
+        allQuestion.push_back({mathLevel, leftNum, mathOperator, rightNum, correctAnswer, attempts});
+    }
+
+    // Check for an unexpected reading error
+    if (inputFile.bad() || (!inputFile.eof() && inputFile.fail())) {
+        inputFile.close();
+        throw runtime_error("Unable to load previous game.");
+    }
+    //Close input file
+    inputFile.close();
+
+    //Display Confirmation
+    cout << allQuestion.size() << " questions loaded." << endl;
+
+    return mathLevel;
+}//End of LoadPreviousGame function
 
 /**************************************************
  *Displays summary report

@@ -64,9 +64,24 @@ int main() {
     getline(cin, username);
     cout << "Welcome to the Math Tutor " << username << "!" << endl;
 
+    try {
+        mathLevel = LoadPreviousGame(allQuestions);
+    }
+    catch (const runtime_error& error) {
+        cout << "Error: " << error.what() << endl;
+    }
+
     // Main Question Loop: Generates questions and repeats
     do {
-        vector<int> currentQuestion = GenerateRandomQuestion(mathLevel);
+        vector<int> currentQuestion;
+
+        try {
+            currentQuestion = GenerateRandomQuestion(mathLevel);
+        }
+        catch (const runtime_error& error) {
+            cout << "Error: " << error.what() << endl;
+            return 1;
+        }
 
         //Repeat same question- unless answered correctly
         bool isCorrect = GiveThreeAttempts(username, currentQuestion);
@@ -105,6 +120,7 @@ int main() {
     catch (const runtime_error& error) {
         cout << "Error: " << error.what() << endl;
     }
+
 
     // End of program
     cout << endl << "Thanks for playing, " << username << "!" << endl;

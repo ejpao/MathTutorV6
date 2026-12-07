@@ -24,7 +24,8 @@ int GetNumericValue();
 bool GiveThreeAttempts(string username, vector<int> &currentQuestion);
 void CheckForLevelChange(int &correctAnswers, int &totalIncorrect, int &mathLevel);
 string YesNoQuestion(string question);
-void SaveCurrentGame(const vector<vector<int>>& allQuestions);;
+void SaveCurrentGame(const vector<vector<int>>& allQuestions);
+int LoadPreviousGame(vector<vector<int>>& allQuestions);
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 
 #endif //MATHTUTORV5_MATH_TUTOR_H
